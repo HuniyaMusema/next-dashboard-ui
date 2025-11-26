@@ -1,3 +1,6 @@
+import Link from "next/link";
+import Image from "next/image";
+
 const menuItems = [
   {
     title: "MENU",
@@ -112,3 +115,27 @@ const menuItems = [
     ],
   },
 ];
+
+const Menu = () => {
+  return (
+    <nav className="menu mt-5 text-sm">
+      {menuItems.map((section) => (
+        <div key={section.title} className="flex flex-col gap-2">
+          <span className="hidden lg=block text-gray-480 font-length-my-4">{section.title}</span>
+          <div className="menu-items">
+            {section.items.map((item) => (
+              <Link href={item.href} key={item.label} className="flex items-center justify-center lg:justify-start gap-4 text-gray-500 py-2">
+                <div className="menu-link">
+                  <Image src={item.icon} alt={item.label} width={20} height={20} />
+                  <span className="hidden lg:block">{item.label}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      ))}
+    </nav>
+  );
+};
+
+export default Menu;
